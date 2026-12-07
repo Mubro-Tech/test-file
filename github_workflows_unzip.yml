@@ -1,0 +1,30 @@
+name: Unzip archive
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download archive
+        run: |
+          curl -L \
+            "https://github.com/Mubro-Tech/test-file/raw/refs/heads/main/remotion-cloud-video-starter.zip" \
+            -o remotion-cloud-video-starter.zip
+
+      - name: Extract archive
+        run: unzip -o remotion-cloud-video-starter.zip -d remotion-cloud-video-starter
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add remotion-cloud-video-starter
+          git diff --cached --quiet || git commit -m "Extract remotion-cloud-video-starter.zip"
+          git push
